@@ -1,13 +1,62 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-background: #0f172a;
+    /* Slate 900 */
+    --bg-surface: #1e293b;
+    /* Slate 800 */
+    --text-primary: #f8fafc;
+    /* Slate 50 */
+    --text-secondary: #94a3b8;
+    /* Slate 400 */
+    --border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .light {
+    --bg-background: #fdfefe;
+    /* Very clean off-white, almost white */
+    --bg-surface: #ffffff;
+    /* Pure white surface */
+    --text-primary: #1e293b;
+    /* Slate 800 - High contrast */
+    --text-secondary: #475569;
+    /* Slate 600 */
+    --border-color: rgba(0, 0, 0, 0.08);
+    /* Subtle dark border */
+  }
+
+  body {
+    @apply bg-[var(--bg-background)] text-[var(--text-primary)] font-sans antialiased transition-colors duration-300;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold tracking-tight text-[var(--text-primary)];
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
 }
+
+::-webkit-scrollbar-track {
+  @apply bg-[var(--bg-surface)];
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary rounded-full hover:bg-sky-400;
+}
+
+/* Extend Tailwind Colors via CSS Variables - Note: This requires updating tailwind.config.js to use var() if we want full utility support, 
+   but for now we can rely on standard utilities if we configured them right. 
+   Actually, let's just swap the background classes in App/Components or map these vars directly in config. 
+   The easiest way is to redefine the utility values in tailwind config to use these vars. 
+*/
