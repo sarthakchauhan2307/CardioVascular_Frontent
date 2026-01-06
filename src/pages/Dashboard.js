@@ -491,6 +491,63 @@ const Dashboard = () => {
                                 </div>
                             </div>
 
+                        <div className="col-span-1 md:col-span-2 p-6 bg-white dark:bg-surface rounded-2xl border border-gray-100 dark:border-white/5 shadow-lg flex flex-col">
+                                <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-gray-900 dark:text-white">
+                                    <Activity className="w-5 h-5 text-gray-400" />
+                                    Classification Report
+                                </h3>
+                                
+                                <div className="overflow-x-auto">
+                                    <table className="w-full text-sm text-center">
+                                        <thead>
+                                            <tr className="border-b border-gray-100 dark:border-white/10 text-gray-500 dark:text-gray-400">
+                                                <th className="py-3 px-2 text-left font-medium">Metric</th>
+                                                <th className="py-3 px-2 font-medium">Precision</th>
+                                                <th className="py-3 px-2 font-medium">Recall</th>
+                                                <th className="py-3 px-2 font-medium">F1-Score</th>
+                                                <th className="py-3 px-2 font-medium">Support</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-gray-100 dark:divide-white/5">
+                                            <tr className="hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                                                <td className="py-3 px-2 text-left font-medium text-gray-900 dark:text-white">Class 0 (No Risk)</td>
+                                                <td className="py-3 px-2 text-emerald-600 dark:text-emerald-400">0.71</td>
+                                                <td className="py-3 px-2 text-emerald-600 dark:text-emerald-400">0.81</td>
+                                                <td className="py-3 px-2 text-emerald-600 dark:text-emerald-400">0.76</td>
+                                                <td className="py-3 px-2 text-gray-600 dark:text-gray-400">10,353</td>
+                                            </tr>
+                                            <tr className="hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                                                <td className="py-3 px-2 text-left font-medium text-gray-900 dark:text-white">Class 1 (Risk)</td>
+                                                <td className="py-3 px-2 text-rose-600 dark:text-rose-400">0.77</td>
+                                                <td className="py-3 px-2 text-rose-600 dark:text-rose-400">0.65</td>
+                                                <td className="py-3 px-2 text-rose-600 dark:text-rose-400">0.70</td>
+                                                <td className="py-3 px-2 text-gray-600 dark:text-gray-400">9,914</td>
+                                            </tr>
+                                            <tr className="bg-gray-50/50 dark:bg-white/5 font-medium border-t-2 border-gray-100 dark:border-white/10">
+                                                <td className="py-3 px-2 text-left text-gray-900 dark:text-white">Accuracy</td>
+                                                <td className="py-3 px-2" colSpan="2"></td>
+                                                <td className="py-3 px-2 text-primary">0.73</td>
+                                                <td className="py-3 px-2 text-gray-600 dark:text-gray-400">20,267</td>
+                                            </tr>
+                                            <tr className="hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                                                <td className="py-3 px-2 text-left font-medium text-gray-900 dark:text-white">Macro Avg</td>
+                                                <td className="py-3 px-2 text-gray-600 dark:text-gray-400">0.74</td>
+                                                <td className="py-3 px-2 text-gray-600 dark:text-gray-400">0.73</td>
+                                                <td className="py-3 px-2 text-gray-600 dark:text-gray-400">0.73</td>
+                                                <td className="py-3 px-2 text-gray-600 dark:text-gray-400">20,267</td>
+                                            </tr>
+                                            <tr className="hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                                                <td className="py-3 px-2 text-left font-medium text-gray-900 dark:text-white">Weighted Avg</td>
+                                                <td className="py-3 px-2 text-gray-600 dark:text-gray-400">0.74</td>
+                                                <td className="py-3 px-2 text-gray-600 dark:text-gray-400">0.73</td>
+                                                <td className="py-3 px-2 text-gray-600 dark:text-gray-400">0.73</td>
+                                                <td className="py-3 px-2 text-gray-600 dark:text-gray-400">20,267</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
                             {/* Feature Correlation - Full width on mobile/md, but maybe share space with others in large if needed. Keeping as is or moving below */}
                             <div className="col-span-1 md:col-span-2 p-6 bg-white dark:bg-surface rounded-2xl border border-gray-100 dark:border-white/5 shadow-lg flex flex-col">
                                 <div className="flex items-center justify-between mb-4">
